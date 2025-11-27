@@ -12,7 +12,6 @@ import {
   Settings, 
   Users, 
   Tags,
-  Image,
   LogOut,
   Plus,
   Edit,
@@ -897,6 +896,7 @@ const AdminPanel = () => {
                                 <div className="text-xs text-slate-500 mb-1">Current Image:</div>
                                 <Image
                                   src={formData.featured_image ? URL.createObjectURL(formData.featured_image) : editingBlog?.featured_image}
+                                  fill
                                   alt="Featured image preview"
                                   className="w-full h-32 object-cover rounded-lg border"
                                   onError={(e) => {
@@ -925,6 +925,7 @@ const AdminPanel = () => {
                                 <div className="text-xs text-slate-500 mb-1">Current Image:</div>
                                 <Image
                                   src={formData.featured_image_2 ? URL.createObjectURL(formData.featured_image_2) : editingBlog?.featured_image_2}
+                                  fill
                                   alt="Second featured image preview"
                                   className="w-full h-32 object-cover rounded-lg border"
                                   onError={(e) => {
@@ -1076,6 +1077,7 @@ const AdminPanel = () => {
                                 <div className="relative inline-block">
                                   <Image
                                     src={book.cover_image ? URL.createObjectURL(book.cover_image) : book.cover_image_url}
+                                    fill
                                     alt="Book cover preview"
                                     className="w-24 h-32 object-cover rounded border border-gray-300"
                                     onError={(e) => {
@@ -1267,6 +1269,7 @@ const AdminPanel = () => {
                               <div className="aspect-video mb-4 bg-gray-100 rounded-lg overflow-hidden">
                                 <Image
                                   src={banner.image_url}
+                                  fill
                                   alt={banner.title}
                                   className="w-full h-full object-cover"
                                   onError={(e) => {
@@ -1448,6 +1451,7 @@ const AdminPanel = () => {
                             <div className="aspect-video w-full max-w-md bg-gray-100 rounded-lg overflow-hidden">
                               <Image
                                 src={bannerFormData.banner_image ? URL.createObjectURL(bannerFormData.banner_image) : editingBanner?.image_url}
+                                fill
                                 alt="Banner preview"
                                 className="w-full h-full object-cover"
                                 onError={(e) => {

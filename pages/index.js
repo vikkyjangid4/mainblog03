@@ -192,6 +192,7 @@ const HomePage = ({ initialData, banners: initialBanners }) => {
                               {blog.featured_image ? (
                                 <Image
                                   src={utils.getImageUrl(blog.featured_image)}
+                                  fill
                                   alt={blog.title}
                                   className="w-16 h-16 object-cover rounded-lg"
                                   onError={(e) => {
@@ -286,6 +287,7 @@ const HomePage = ({ initialData, banners: initialBanners }) => {
                                     {blog.featured_image ? (
                                       <Image
                                         src={utils.getImageUrl(blog.featured_image)}
+                                        fill
                                         alt={blog.title}
                                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                         onError={(e) => {
@@ -492,6 +494,7 @@ const HomePage = ({ initialData, banners: initialBanners }) => {
                                   {blog.featured_image ? (
                                     <Image
                                       src={utils.getImageUrl(blog.featured_image)}
+                                      fill
                                       alt={blog.title}
                                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                       onError={(e) => {

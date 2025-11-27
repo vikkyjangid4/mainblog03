@@ -408,6 +408,7 @@ const shareTitle = blog ? blog.title : "";
                 <div className="aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
                   <Image
                     src={utils.getImageUrl(blog.featured_image)}
+                    fill
                     alt={blog.title}
                     className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                     onError={(e) => {
@@ -419,6 +420,7 @@ const shareTitle = blog ? blog.title : "";
                 <div className="aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
                   <Image
                     src={utils.getImageUrl(blog.featured_image_2)}
+                    fill
                     alt={`${blog.title} - Image 2`}
                     className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                     onError={(e) => {
@@ -437,6 +439,7 @@ const shareTitle = blog ? blog.title : "";
                   utils.getImageUrl(blog.featured_image) ||
                   utils.getImageUrl(DEFAULT_IMAGES.ARTICLE_THUMBNAIL)
                 }
+                fill
                 alt={blog.title}
                 className="w-full h-full object-cover"
                 onError={(e) => {
@@ -614,6 +617,7 @@ const shareTitle = blog ? blog.title : "";
                             {book.cover_image ? (
                               <Image
                                 src={utils.getImageUrl(book.cover_image)}
+                                fill
                                 alt={book.title}
                                 className="w-full h-full object-cover"
                                 onError={(e) => {
@@ -716,6 +720,7 @@ const shareTitle = blog ? blog.title : "";
                             (utils.getImageUrl(article.featured_image)) ||
                             DEFAULT_IMAGES.ARTICLE_THUMBNAIL
                           }
+                          fill
                           alt={article.title}
                           className="w-full h-full object-cover"
                           onError={(e) => {
