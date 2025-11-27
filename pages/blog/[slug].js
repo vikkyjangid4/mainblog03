@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import ResponsiveImage from "../../components/ResponsiveImage";
 import { blogAPI, utils } from "../../utils/api";
 import { DEFAULT_IMAGES } from "../../utils/constants";
 
@@ -402,57 +403,41 @@ const shareTitle = blog ? blog.title : "";
         {/* Featured Image Section - Responsive Single vs Dual Images */}
         <section className="py-8">
           {blog.featured_image && blog.featured_image_2 ? (
-            // Dual images - 2-column grid layout (stacked on mobile)
+            // Dual images - 2-column grid layout (stacked on mobile) with 4:3 ratio
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
-                  <Image
-                    src={utils.getImageUrl(blog.featured_image)}
-                    fill
-                    alt={blog.title}
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                    onError={(e) => {
-                      e.target.src = DEFAULT_IMAGES.ARTICLE_THUMBNAIL;
-                      e.target.onerror = null;
-                    }}
-                  />
-                </div>
-                <div className="aspect-[4/3] overflow-hidden rounded-xl shadow-lg">
-                  <Image
-                    src={utils.getImageUrl(blog.featured_image_2)}
-                    fill
-                    alt={`${blog.title} - Image 2`}
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-                    onError={(e) => {
-                      e.target.src = DEFAULT_IMAGES.ARTICLE_THUMBNAIL;
-                      e.target.onerror = null;
-                    }}
-                  />
-                </div>
+                <ResponsiveImage
+                  src={utils.getImageUrl(blog.featured_image)}
+                  alt={blog.title}
+                  aspectRatio="4/3"
+                  className="rounded-xl shadow-lg hover:scale-105"
+                />
+                <ResponsiveImage
+                  src={utils.getImageUrl(blog.featured_image_2)}
+                  alt={`${blog.title} - Image 2`}
+                  aspectRatio="4/3"
+                  className="rounded-xl shadow-lg hover:scale-105"
+                />
               </div>
             </div>
           ) : blog.featured_image ? (
-            // Single image - large centered display
-            <div className="max-w-3xl mx-auto rounded-xl overflow-hidden shadow-2xl h-[400px]">
-              <Image
-                src={
-                  utils.getImageUrl(blog.featured_image) ||
-                  utils.getImageUrl(DEFAULT_IMAGES.ARTICLE_THUMBNAIL)
-                }
-                fill
+            // Single image - large centered display with 4:3 ratio
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <ResponsiveImage
+                src={utils.getImageUrl(blog.featured_image)}
                 alt={blog.title}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  e.target.src = DEFAULT_IMAGES.ARTICLE_THUMBNAIL;
-                  e.target.onerror = null;
-                }}
+                aspectRatio="4/3"
+                className="rounded-xl shadow-2xl"
+                priority
               />
             </div>
           ) : (
             // No uploaded images - use fallback
-            <div className="max-w-3xl mx-auto rounded-xl overflow-hidden shadow-2xl">
-              <div className="w-full h-[400px] bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center">
-                <span className="text-white text-4xl font-bold">📚</span>
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="aspect-[4/3] rounded-xl overflow-hidden shadow-2xl">
+                <div className="w-full h-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center">
+                  <span className="text-white text-6xl font-bold">📚</span>
+                </div>
               </div>
             </div>
           )}
@@ -502,6 +487,8 @@ const shareTitle = blog ? blog.title : "";
   prose-headings:font-serif prose-headings:text-gray-900
   prose-p:text-gray-700 prose-p:leading-relaxed
   prose-a:text-orange-600 prose-a:no-underline hover:prose-a:underline
+  prose-img:rounded-lg prose-img:shadow-lg prose-img:my-6 prose-img:mx-auto prose-img:max-w-full prose-img:h-auto
+  prose-figure:my-6 prose-figure:mx-auto
 
   /* === Quote styling converted from CSS === */
   prose-blockquote:relative
@@ -714,20 +701,11 @@ const shareTitle = blog ? blog.title : "";
                         router.push(`/blog/${cleanSlug}`);
                       }}
                     >
-                      <div className="aspect-video relative">
-                        <Image
-                          src={
-                            (utils.getImageUrl(article.featured_image)) ||
-                            DEFAULT_IMAGES.ARTICLE_THUMBNAIL
-                          }
-                          fill
-                          alt={article.title}
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            e.target.src = DEFAULT_IMAGES.ARTICLE_THUMBNAIL;
-                          }}
-                        />
-                      </div>
+                      <ResponsiveImage
+                        src={article.featured_image ? utils.getImageUrl(article.featured_image) : null}
+                        alt={article.title}
+                        aspectRatio="16/9"
+                      />
                       <div className="p-6">
                         <h3 className="font-bold text-gray-900 mb-3 line-clamp-2 hover:text-orange-600 transition-colors">
                           {article.title}

@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { utils } from '../utils/api'
+import ResponsiveImage from './ResponsiveImage'
 
 // Default images
 const DEFAULT_IMAGES = {
@@ -57,7 +58,7 @@ const HeroBanner = ({ banners = [] }) => {
 
   return (
     <section 
-      className="relative h-96 md:h-[500px] lg:h-[600px] overflow-hidden group cursor-pointer"
+      className="relative overflow-hidden group cursor-pointer"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
       onClick={() => {
@@ -66,15 +67,15 @@ const HeroBanner = ({ banners = [] }) => {
         }
       }}
     >
-      {/* Background Image */}
-      <div className="absolute inset-0">
+      {/* Background Image with 21:9 Aspect Ratio */}
+      <div className="relative w-full aspect-[21/9] min-h-[400px] md:min-h-[500px] lg:min-h-[600px]">
         <Image
           src={banners.length > 0 ? utils.getImageUrl(currentBanner.image_url) : currentBanner.image_url}
           alt={currentBanner.title}
           fill
           className="object-cover transition-all duration-500 group-hover:scale-105"
           priority
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 80vw"
+          sizes="100vw"
           quality={85}
           loading="eager"
           onError={(e) => {

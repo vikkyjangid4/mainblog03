@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Calendar, Eye, Tag } from 'lucide-react'
 import { utils } from '../utils/api'
+import ResponsiveImage from './ResponsiveImage'
 
 const DEFAULT_IMAGES = {
   ARTICLE_THUMBNAIL: '/uploads/1758801057_book-419589_640.jpg'
@@ -12,27 +13,18 @@ const BlogCard = ({ blog, featured = false }) => {
 
   return (
     <div className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 transform hover:-translate-y-1">
-      {/* Image */}
-      <div className="relative h-48 overflow-hidden">
-        {blog.featured_image ? (
-          <Image
-            src={utils.getImageUrl(blog.featured_image)}
-            alt={blog.title}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-300"
-            onError={(e) => {
-              e.target.style.display = 'none';
-              e.target.onerror = null;
-            }}
-          />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center">
-            <span className="text-white text-3xl font-bold">📚</span>
-          </div>
-        )}
+      {/* Image - 16:9 Aspect Ratio */}
+      <div className="relative overflow-hidden">
+        <ResponsiveImage
+          src={blog.featured_image ? utils.getImageUrl(blog.featured_image) : null}
+          alt={blog.title}
+          aspectRatio="16/9"
+          className="group-hover:scale-105"
+          fallback="📚"
+        />
         {/* Featured Badge */}
         {blog.is_featured && (
-          <div className="absolute top-3 left-3">
+          <div className="absolute top-3 left-3 z-10">
             <span className="bg-primary-600 text-white px-3 py-1.5 rounded-full text-xs font-semibold shadow-lg">
               Featured
             </span>
@@ -40,7 +32,7 @@ const BlogCard = ({ blog, featured = false }) => {
         )}
         {/* Category Badge */}
         {blog.category && (
-          <div className="absolute top-3 right-3">
+          <div className="absolute top-3 right-3 z-10">
             <Link href={`/category/${blog.category.slug}`}>
               <span className="bg-white text-navy-800 px-2.5 py-1 rounded-full text-xs font-semibold hover:bg-gray-50 transition-colors shadow-lg">
                 {blog.category.name}
