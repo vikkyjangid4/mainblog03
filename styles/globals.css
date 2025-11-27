@@ -129,7 +129,35 @@ a {
 }
 
 .article-content img {
-  @apply max-w-full h-auto rounded-lg shadow-md my-4;
+  @apply max-w-full h-auto rounded-lg shadow-md my-6 mx-auto;
+  max-height: 600px;
+  object-fit: contain;
+}
+
+/* Responsive image containers */
+.article-content figure {
+  @apply my-6;
+}
+
+.article-content figure img {
+  @apply mx-auto;
+}
+
+/* Ensure images maintain aspect ratio */
+.article-content img[width][height] {
+  height: auto;
+}
+
+/* Image wrapper for better control */
+.article-content .image-wrapper {
+  @apply relative w-full my-6;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.article-content .image-wrapper img {
+  @apply w-full h-auto rounded-lg shadow-lg;
 }
 
 /* Line clamp utilities */
@@ -157,6 +185,40 @@ a {
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+}
+
+/* Aspect Ratio Utilities for Image Consistency */
+.aspect-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.aspect-21-9 {
+  aspect-ratio: 21 / 9;
+}
+
+.aspect-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-3-2 {
+  aspect-ratio: 3 / 2;
+}
+
+.aspect-2-3 {
+  aspect-ratio: 2 / 3;
+}
+
+/* Responsive image container base */
+.responsive-img-container {
+  @apply relative w-full overflow-hidden;
+}
+
+.responsive-img-container img {
+  @apply absolute inset-0 w-full h-full object-cover;
 }
 
 /* Custom scrollbar */
